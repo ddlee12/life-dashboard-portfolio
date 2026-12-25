@@ -2,16 +2,16 @@
 
 **Hypothesis: keeping postponed tasks connected to their goals could make daily progress easier to understand.**
 
-[Interactive demo · Korean UI](https://danny-product-demos.dlee21.chatgpt.site/dashboard.html) · [Demo source](demo/index.html)
+[Interactive demo · English](https://danny-product-demos.dlee21.chatgpt.site/dashboard.html) · [Demo source](demo/index.html)
 
 ## One-minute walkthrough
 
-1. Enter a fictional task in the input and click **추가 (Add)**. The total changes from 3 to 4.
-2. Click **하루 미루기 (Postpone one day)** on an existing task, then **다음 날 (Next day)**.
-3. Click **완료 (Complete)** on the moved task. Both goal and sample weekly counts should show **1/4**.
-4. Refresh to check persistence. **완료 취소** undoes completion; **가상 데이터 초기화** resets the demo.
+1. Enter a fictional task in the input and click **Add task**. The total changes from 3 to 4.
+2. Click **Postpone one day** on an existing task, then **Next day**.
+3. Click **Complete** on the moved task. Both goal and sample weekly counts should show **1/4**.
+4. Refresh to check persistence. **Undo completion** undoes completion; **Reset demo** resets the demo.
 
-The original product and this demo use Korean UI. This guide explains the controls in English.
+The portfolio demo uses English UI and synthetic data. The private operational dashboard is separate.
 
 ## Problem and my role
 
@@ -73,3 +73,7 @@ The images use synthetic data to explain the design decision. They are not histo
 ## Public scope
 
 The operational dashboard remains owner-only. Real schedules, goals, accounts, API keys, databases, production source, original Git history and MediSoom materials are excluded.
+
+### English-demo check · December 26, 2026
+
+Verified on the public deployment: add task → postpone → next day → complete showed 1/4 in both counts; refresh preserved it; undo returned both to 0/4; reset restored the sample. All task controls, status messages, seed tasks and comparison images use English.
