@@ -1,72 +1,75 @@
 # Life Dashboard · AI-assisted PO prototype
 
-**“과제를 미뤄도 목표 연결이 유지되면, 오늘의 실행을 목표 진척으로 이해하기 쉬울 것이다.”**
+**Hypothesis: keeping postponed tasks connected to their goals could make daily progress easier to understand.**
 
-[작동 데모](https://danny-product-demos.dlee21.chatgpt.site/dashboard.html) · [공개 데모 코드](demo/index.html)
+[Interactive demo · Korean UI](https://danny-product-demos.dlee21.chatgpt.site/dashboard.html) · [Demo source](demo/index.html)
 
-## 1분 체험
+## One-minute walkthrough
 
-1. 가상 과제를 하나 추가합니다. 전체 과제 수가 3에서 4로 바뀝니다.
-2. 기존 과제 하나를 하루 미루고 ‘다음 날’을 누릅니다.
-3. 이동한 과제를 완료하면 목표와 샘플 주간 집계가 모두 1/4가 됩니다.
-4. 새로고침 후 상태가 유지되는지 확인합니다. 완료 취소와 초기화도 가능합니다.
+1. Enter a fictional task in the input and click **추가 (Add)**. The total changes from 3 to 4.
+2. Click **하루 미루기 (Postpone one day)** on an existing task, then **다음 날 (Next day)**.
+3. Click **완료 (Complete)** on the moved task. Both goal and sample weekly counts should show **1/4**.
+4. Refresh to check persistence. **완료 취소** undoes completion; **가상 데이터 초기화** resets the demo.
 
-## PO로서 정의한 문제와 범위
+The original product and this demo use Korean UI. This guide explains the controls in English.
 
-오늘의 목록과 장기 목표가 분리되면 완료한 일이 어떤 목표에 기여했는지 파악하기 어렵습니다. 제품 소유자이자 실제 사용자로 정보 구조와 수용 기준을 정의하고, AI 개발 도구를 활용해 구현·개선을 진행했습니다.
+## Problem and my role
 
-이번 공개 프로토타입에서는 **과제 추가·날짜 이동·완료·목표 집계·브라우저 저장**에 집중했습니다. 실제 iCloud 계정 연동은 공개 데모 범위에서 제외해 검증 대상을 좁혔습니다.
+When today's task list is separate from long-term goals, completing a task does not clearly show its contribution. As product owner and a user of the dashboard, I defined the information structure and acceptance criteria, then used AI coding tools to implement and iterate.
 
-| 판단 | 이유 | 구현·확인할 조건 |
+The public prototype focuses on **adding, rescheduling and completing tasks, progress counts and browser storage**. Live iCloud integration is outside its scope.
+
+| Decision | Why | Acceptance criterion |
 | --- | --- | --- |
-| 과제를 복사하지 않고 같은 ID로 이동 | 미룬 과제의 중복 집계 방지 | 이동 후 과제 수 유지 |
-| 완료·목표·주간 집계에 같은 상태 사용 | 화면별 수치 불일치 방지 | 완료·취소 시 함께 반영 |
-| 원래 날짜 표시 | 사용자가 이동 이력을 이해하도록 | 미룬 날짜 배지 |
-| 브라우저 저장 | 별도 계정 없이 반복 검토 | 새로고침 후 상태 유지 |
+| Move a task with the same ID rather than copy it | Avoid counting postponed work twice | Task count stays unchanged |
+| Use the same completion state for task and progress views | Keep counts consistent | Complete and undo update both views |
+| Show the original date | Make rescheduling understandable | Original-date label remains visible |
+| Persist state in the browser | Enable repeated review without an account | State survives refresh |
 
-## AI 활용과 코드에서 볼 수 있는 것
+## AI-assisted implementation
 
-기획과 수용 기준을 제가 정하고, AI 개발 도구를 활용해 코드 생성·수정과 검증을 진행했습니다. 공개 코드는 운영 원본과 분리해 작성한 작은 데모입니다.
+I defined the product behavior and acceptance criteria and used AI tools for code generation, changes and validation. The public demo was built separately from the private production code.
 
-| 코드 | 확인할 역량 |
+| Code | What it demonstrates |
 | --- | --- |
-| `seed` / `moveTask` / `toggleTask` | 데이터 구조와 상태 변경 |
-| `progressOf` | 완료 수 집계 |
-| `render` / 폼 이벤트 | 데이터와 화면 연결 |
-| `localStorage` 읽기·저장 | 브라우저 상태 유지 |
-| `textContent`로 과제 표시 | 입력을 HTML로 직접 삽입하지 않는 구현 |
+| `seed`, `moveTask`, `toggleTask` | Data structure and state transitions |
+| `progressOf` | Completion counts |
+| `render` and form events | Connecting state to the interface |
+| `localStorage` | Reading and saving browser state |
+| `textContent` | Displaying task input as text rather than inserting HTML |
 
-**로컬 실행:** `demo/index.html`을 내려받아 브라우저에서 여세요. 추가 의존성이나 API 키가 필요하지 않습니다. 비교 이미지와 다른 페이지 링크는 공개 사이트를 사용합니다.
+**Run locally:** download `demo/index.html` and open it in a browser. No dependencies or API keys are required. Comparison images and navigation links use the public website.
 
-## 실제 검증
+## Completed validation
 
-### 공개 배포본 재검증 · 2026-12-26
+### Public demo · December 26, 2026
 
-과제 추가 → 미루기 → 다음 날 → 완료 시 목표·주간 **1/4** 일치, 새로고침 후 유지, 초기화 확인. 이전 2026-12-25 검증에서는 과제 3개에서 1/3 집계와 완료 취소를 확인했습니다.
+Added a task, postponed an existing task, moved to the next day and completed it. Goal and weekly counts both showed **1/4**. Refresh preserved the state; reset worked. The December 25 check also covered 1/3 counting and undo.
 
-### 운영 원본 회귀 테스트 · 2026-12-25
+### Private source regression test · December 25, 2026
 
-- 비공개 원본 커밋: `18608842abe3ad575580cd6c495a4f2c2c82a165`
-- 실행: `node tests/deferred-weekly.mjs` → **PASS, exit 0**
-- 범위: 반복 미루기, 주 경계 이동, 같은 과제의 주간 체크·목표 집계, 완료 취소, 직렬화 후 복원, 중복 표시 방지.
-- 로컬 로직 검증이며 실제 iCloud 동기화나 사용자 사용성 실험 결과가 아닙니다.
+- Source commit: `18608842abe3ad575580cd6c495a4f2c2c82a165`.
+- Command: `node tests/deferred-weekly.mjs` → **PASS, exit 0**.
+- Coverage: repeated postponement, crossing a week boundary, consistent weekly and goal counts, undo, state serialization and duplicate-display prevention.
+- This is a local logic test, separate from live iCloud synchronization and user research.
 
-## 다음 고객 가설 실험 · 아직 미실시
+## Proposed user experiment · not yet run
 
-**질문:** 사용자가 미룬 과제를 완료했을 때 어느 목표에 반영됐는지 별도 설명 없이 알 수 있는가?
+**Question:** after completing a postponed task, can a user explain which goal it contributed to without help?
 
-- 제안: 5명에게 ‘추가→미루기→완료→목표 확인’ 과제 수행 요청.
-- 관찰: 독립 완료 여부, 막힌 단계, 완료 후 진척을 올바르게 설명하는지.
-- 제안 기준: 5명 중 4명이 도움 없이 완료·설명하면 후속 반복 사용 실험. 기준 미달이면 목표 연결 표시와 조작 흐름부터 수정.
-- 이는 향후 실험 계획이며 고객 검증 완료를 뜻하지 않습니다.
+- Start with five participants completing add → postpone → complete → check goal.
+- Observe independent completion, points of confusion and whether the participant can explain the progress change.
+- Proposed decision rule: if four of five complete and explain it without help, proceed to a repeated-use study. Otherwise, revise the goal link and interaction first.
 
-## 화면 비교
+These are exploratory criteria, not completed customer validation.
 
-![개선 전 개념 재구성](https://danny-product-demos.dlee21.chatgpt.site/before.svg)
-![개선 후 개념 재구성](https://danny-product-demos.dlee21.chatgpt.site/after.svg)
+## Conceptual comparison
 
-기획 설명용 가상 데이터 재구성입니다. 실제 과거 UI 캡처가 아닙니다.
+![Before · conceptual reconstruction](https://danny-product-demos.dlee21.chatgpt.site/before.svg)
+![After · conceptual reconstruction](https://danny-product-demos.dlee21.chatgpt.site/after.svg)
 
-## 공개 범위
+The images use synthetic data to explain the design decision. They are not historical screenshots.
 
-운영본은 소유자 전용입니다. 실제 일정·목표·계정·API 키·DB·운영 코드·원본 Git 이력·메디숨 자료를 포함하지 않습니다.
+## Public scope
+
+The operational dashboard remains owner-only. Real schedules, goals, accounts, API keys, databases, production source, original Git history and MediSoom materials are excluded.
